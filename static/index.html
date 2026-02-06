@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portrait Proportion Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Portrait Proportion Analyzer</h1>
+        <p class="subtitle">Upload a hand-drawn portrait for AI-powered proportion feedback</p>
+    </header>
+
+    <main>
+        <!-- Upload Section -->
+        <section id="upload-section">
+            <div id="drop-zone">
+                <div class="drop-zone-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <p>Drag & drop a portrait here</p>
+                    <p class="drop-zone-hint">or click to select a file</p>
+                    <p class="drop-zone-formats">JPEG, PNG, WebP, or GIF</p>
+                </div>
+                <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            </div>
+            <div id="file-info" class="hidden">
+                <span id="file-name"></span>
+                <span id="file-size"></span>
+                <button id="clear-file" title="Remove file">&times;</button>
+            </div>
+            <button id="analyze-btn" class="hidden">Analyze Portrait</button>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="hidden">
+            <div class="spinner"></div>
+            <p id="loading-message">Analyzing your portrait...</p>
+            <p class="loading-hint">This usually takes 10-20 seconds</p>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="results-header">
+                <div class="badges">
+                    <span id="badge-angle" class="badge"></span>
+                    <span id="badge-skill" class="badge"></span>
+                </div>
+                <button id="reset-btn">Analyze Another</button>
+            </div>
+            <div class="results-layout">
+                <div class="canvas-panel">
+                    <div class="canvas-container">
+                        <canvas id="result-canvas"></canvas>
+                        <div id="tooltip" class="tooltip hidden"></div>
+                    </div>
+                    <div class="legend">
+                        <span class="legend-item"><span class="legend-color high"></span> High</span>
+                        <span class="legend-item"><span class="legend-color medium"></span> Medium</span>
+                        <span class="legend-item"><span class="legend-color low"></span> Low</span>
+                    </div>
+                </div>
+                <div class="report-panel">
+                    <div class="report-section">
+                        <h2>Overall Assessment</h2>
+                        <div id="overall-assessment"></div>
+                    </div>
+                    <div class="report-section">
+                        <h2>Proportion Summary</h2>
+                        <div id="proportion-summary" class="summary-grid"></div>
+                    </div>
+                    <div class="report-section">
+                        <h2>Issues <span id="issue-count" class="issue-count"></span></h2>
+                        <div id="issues-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error display -->
+        <div id="error-message" class="hidden"></div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
